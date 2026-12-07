@@ -175,8 +175,10 @@ section {
   text-wrap: balance;
   margin-top: 0.5rem;
 
+  // inline-block, not inline: the production build strips the spaces between
+  // the <li>s, and without them plain inline links can't wrap at all
   li {
-    display: inline;
+    display: inline-block;
     white-space: nowrap;
   }
 
@@ -379,6 +381,7 @@ a.clip-headline {
   font-family: var(--sans);
   font-size: 0.8rem;
   color: var(--muted);
+  font-style: italic;
   // border: 1px solid var(--rule);
   // border-radius: 999px;
   // padding: 0.05rem 0.5rem;
