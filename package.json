@@ -1,0 +1,11 @@
+{
+  "name": "seangreene-site",
+  "private": true,
+  "scripts": {
+    "build": "NODE_ENV=production bake build --config",
+    "start": "NODE_ENV=development bake serve --config"
+  },
+  "dependencies": {
+    "@datagraphics/baker": "^0.44.0"
+  }
+}

@@ -1,0 +1,395 @@
+// Colors follow the reader's light/dark setting via light-dark()
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #16181a);
+  --text: light-dark(#2b2b2b, #e6e4df);
+  --muted: light-dark(#666666, #a3a09a);
+  --rule: light-dark(#e2e2e2, #34373a);
+  --link: light-dark(#1f5f8b, #8cc4ec);
+  --hover: light-dark(#f4f4f2, #202326);
+
+  // Same typefaces as the resume: Open Sans for headlines and labels, Merriweather for body copy
+  --serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --sans: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --measure: 630px;
+  --wide: 1040px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--serif);
+}
+
+h2 {
+  font-family: var(--sans);  
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+// TOPPER
+.topper {
+  display: flex;
+  flex-direction: row;
+  background: #2d3a2b;
+  justify-content: space-between;
+  padding: 0 16px;
+
+  // image
+  height: 330px;
+  // static-url() points at the right file locally and on the live site
+  background-image: static-url('assets/images/santa-monicas.jpg');
+  background-position-y: 92%;
+  background-size: 100% auto;
+  background-blend-mode: overlay;
+  background-repeat: no-repeat;
+
+  .name-tag {
+    // display: flex;
+    // flex-direction: column;
+    // align-items: flex-start;
+    justify-content: center;
+    color: #fff;
+    min-width: var(--wide);
+    margin: auto;
+
+    .links {
+      margin-top: 1rem;
+
+      a {
+        color: #fff;
+      }
+    }
+
+    .tagline {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+  }
+  .topper-image {
+    margin: 0;
+    width: 50%;
+  }
+}
+
+
+// MAIN
+main {
+  padding: 0 16px;
+
+  // Every section shares one left edge; text-heavy sections keep a
+  // readable line length inside it
+  > section {
+    max-width: var(--wide);
+    margin: 0 auto;
+  }
+
+  > section:not(.wide) > :not(h2) {
+    max-width: var(--measure);
+  }
+}
+
+section {
+  padding: 3rem 0 1rem;
+}
+
+.about {
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  h2 + p {
+    margin-top: 0;
+  }
+
+  p + h2 {
+    margin-top: 2.5rem;
+  }
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+// Links separated by middle dots: Email · L.A. Times · LinkedIn · GitHub
+.links.dotted {
+  gap: 0.25rem 0;
+  margin-top: 0.5rem;
+
+  li + li::before {
+    content: '·';
+    content: '·' / ''; // a separator, so screen readers skip it
+    margin: 0 0.6rem;
+    color: var(--muted);
+  }
+}
+
+// WORK
+// Selected work: two large cards. More work: a grid of smaller cards.
+.featured,
+.clips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.featured {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 2rem;
+}
+
+.clips {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+
+  // Two smaller cards per row on phones
+  @media (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1rem;
+
+    .clip-headline {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.clip[hidden] {
+  display: none;
+}
+
+.feature a,
+.clip a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .clip-headline,
+  &:focus-visible .clip-headline {
+    text-decoration: underline;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+}
+
+.clip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.clip-headline {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.feature .clip-headline {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.feature .clip-section {
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  font-family: var(--sans);
+  color: var(--muted);
+}
+
+.clip-summary {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+// Sections of the work grid
+.work-group {
+  margin-top: 2.5rem;
+
+  // the first section sits right under the filter bar
+  .filters + & {
+    margin-top: 1rem;
+  }
+
+  // A section with no stories (e.g. Other, when everything has a section) disappears
+  &:not(:has(.clip)),
+  &[hidden] {
+    display: none;
+  }
+
+  h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .clips {
+    margin-top: 1rem;
+  }
+}
+
+.group-intro {
+  margin: 0.5rem 0 0;
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+// Stand-in for a story without a thumbnail yet
+.thumb-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  background: var(--hover);
+  border: 1px solid var(--rule);
+}
+
+.clip-date {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+// CATEGORIES
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+
+  button {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--hover);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+  }
+}
+
+.clip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.tag {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+  // border: 1px solid var(--rule);
+  // border-radius: 999px;
+  // padding: 0.05rem 0.5rem;
+}
+
+// AWARDS
+.award-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    margin: 0 0 0.9rem;
+  }
+
+  strong {
+    font-family: var(--sans);
+  }
+}
+
+// HONORS
+.honor-list {
+  margin: 0;
+  padding-left: 1.2rem;
+
+  li {
+    margin: 0 0 0.6rem;
+  }
+}
+
+// FOOTER
+.site-footer {
+  // Same left edge as the sections above, with the 16px page gutter on small screens
+  width: min(var(--wide), 100% - 32px);
+  margin: 2rem auto 0;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+
+  p {
+    margin: 0;
+  }
+}
+
+// 404
+.not-found {
+  padding: 20vh 16px;
+  text-align: center;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+}

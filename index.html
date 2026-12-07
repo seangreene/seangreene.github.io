@@ -1,176 +1,132 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-	<meta name="viewport" content="initial-scale=1">
+{% extends 'base.html' %}
 
-    <title>Sean Greene</title>
+{# Shared markup for a story's date line and tags #}
+{% macro clipMeta(clip, clipCats) %}
+  {% if clip.date_label %}
+  <span class="clip-date">{{ clip.date_label }}</span>
+  {% else %}
+  <time class="clip-date" datetime="{{ clip.date }}">{{ clip.date | date('MMMM yyyy') }}</time>
+  {% endif %}
+  {% if clipCats.length %}
+  <span class="clip-tags">
+    {% for slug in clipCats %}
+    {% set label = meta.categories[slug] or slug %}
+    {# First label keeps its capital; the rest are lowercased: "Words, data analysis, graphics" #}
+    <span class="tag">{{ label if loop.first else (label | lower) }}{% if not loop.last %},{% endif %}</span>
+    {% endfor %}
+  </span>
+  {% endif %}
+{% endmacro %}
 
-    <script src="js/modernizr.custom.js"></script>
-    <link href="https://netdna.bootstrapcdn.com/bootstrap/3.0.3/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://netdna.bootstrapcdn.com/bootstrap/3.0.3/js/bootstrap.min.js"></script>
-   
-    <link rel="stylesheet" type="text/css" href="css/styles.css" ></link>
+{% macro thumb(clip) %}
+  {% if clip.image %}
+  <img src="{% static 'assets/images/thumbs/' + clip.image %}" alt="" loading="lazy">
+  {% else %}
+  <span class="thumb-placeholder" aria-hidden="true"></span>
+  {% endif %}
+{% endmacro %}
 
-</head>
+{% macro card(clip) %}
+  {% set clipCats = (clip.categories | replace(' ', '')).split(',') if clip.categories else [] %}
+  <li class="clip" data-categories="{{ clipCats | join(' ') }}">
+    <a href="{{ clip.url }}">
+      {{ thumb(clip) }}
+      <span class="clip-text">
+        <span class="clip-headline">{{ clip.headline }}</span>
+        {{ clipMeta(clip, clipCats) }}
+      </span>
+    </a>
+  </li>
+{% endmacro %}
 
-<body>
+{% block content %}
+{% set clips = meta.clips | sort(true, false, 'date') %}
 
-<section class="row firstslide slide" id="front">
+<header class="topper">
+  <div class="name-tag">
+    <h1>{{ meta.name }}</h1>
+    <p class="tagline">{{ meta.tagline }}</p>
+    <ul class="links dotted">
+      {% if meta.email %}<li><a href="mailto:{{ meta.email }}">Email</a></li>{% endif %}
+      {% if meta.resume %}<li><a href="{% static meta.resume %}">Resume</a></li>{% endif %}
+      {% for link in meta.links %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</header>
 
-	<div id="name" class="col-sm-6 col-sm-offset-3 col-xs-10 col-xs-offset-1">
+<main>
+  <section id="selected" class="wide">
+    <h2>Selected projects</h2>
+    <ol class="featured">
+      {% for clip in clips %}
+      {% if clip.featured == 'true' %}
+      {% set clipCats = (clip.categories | replace(' ', '')).split(',') if clip.categories else [] %}
+      <li class="feature">
+        <a href="{{ clip.url }}">
+          {{ thumb(clip) }}
+          <span class="clip-text">
+            <span class="clip-section">{{ clip.section }}</span>
+            <span class="clip-headline">{{ clip.headline }}</span>
+            {% if clip.summary %}<span class="clip-summary">{{ clip.summary }}</span>{% endif %}
+            {{ clipMeta(clip, clipCats) }}
+          </span>
+        </a>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
 
-		<img src="images/name.png" id="sean" class="img-responsive" alt="Sean Greene">
-		<div class="col-sm-6 col-sm-offset-3">
+  <section id="work" class="wide">
+    {# Filled in by scripts/app.js with the categories that are in use #}
+    <!-- <div class="filters" id="filters" hidden></div> -->
 
-			<hr></hr>
+    {# Slugs of all sections, to find stories that belong to none #}
+    {% set sectionSlugs = [] %}
+    {% for sec in meta.sections %}{% if sectionSlugs.push(sec.slug) %}{% endif %}{% endfor %}
 
-			<h2>journalist</h2>
-		</div>
-	</div>
-	<img class="object-fit" src="images/wildwood2.jpg" />
-</section>
+    {% for sec in meta.sections %}
+    <div class="work-group" id="{{ sec.slug }}">
+      <h2>{{ sec.label }}</h2>
+      {% if sec.intro %}<p class="group-intro">{{ sec.intro }}</p>{% endif %}
+      <ol class="clips">
+        {% for clip in clips %}
+        {% if clip.featured != 'true' and clip.section == sec.slug %}{{ card(clip) }}{% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
 
-<section id="about" class="row secondslide">
+    <div class="work-group" id="other">
+      <h2>Other work</h2>
+      <ol class="clips">
+        {% for clip in clips %}
+        {% if clip.featured != 'true' and clip.section not in sectionSlugs %}{{ card(clip) }}{% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
 
-	<div class="col-sm-10 col-sm-offset-1">
+  <section id="about" class="about">
+    <h2>About me</h2>
+    {% for para in meta.bio %}
+    <p>{{ para | safe }}</p>
+    {% endfor %}
+    <ul class="links dotted">
+      {% if meta.email %}<li><a href="mailto:{{ meta.email }}">Email</a></li>{% endif %}
+      {% if meta.resume %}<li><a href="{% static meta.resume %}">Resume</a></li>{% endif %}
+      {% for link in meta.links %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
 
-		<div class="col-sm-6 col-xs-12">
+</main>
 
-			<h3>About Me</h3>
-
-			<hr></hr>
-
-			<p>Hi, I'm Sean, a journalist specializing in digital storytelling. In my spare time, you can find me hiking or running local trails and supporting Liverpool Football Club.</p>
-			<p>I'm currently an assistant data and graphics editor at the <a href="https://www.latimes.com/people/sean-greene">Los Angeles Times</a>. I've previously worked for Bay Nature Magazine, KQED and the Orange County Register.</p>
-			<p>I am an alumnus of the <a href="http://journalism.berkeley.edu/alumni/sean_greene/">UC Berkeley Graduate School of Journalism</a> and UCLA.</p>
-
-			<br /><br />
-
-			<h3>Contact</h3>
-
-			<hr></hr>
-
-				<p>DM me on <a href="http://twitter.com/seangreene89">Twitter</a> </p>
-
-		</div>
-
-		<figure class="col-sm-6 col-xs-12">
-			<img src="images/mugu.jpg" class="photo img-responsive">
-		</figure>
-
-	</div>
-</section>
-
-<section id="work" class="row thirdslide">
-	
-	<div class="col-sm-10 col-sm-offset-1">
-
-		<h3>Work</h3>
-		
-		<hr></hr>
-
-		<div id="clipsbox"></div>
-
-	</div>
-
-</section>
-
-<script>
-	
-	var data = [
-		{
-			"headline": "Our friendly neighborhood fence lizard: Why Californians love this reptile",
-			"date": "2025-04-25",
-			"image": "western-fence-lizard.jpeg",
-			"url": "https://www.latimes.com/environment/story/2025-04-25/western-fence-lizard-most-observed-species-inaturalist-california"
-		},
-		{
-			"headline": "Pismo Beach was once the Clam Capital of the World. Then the clams disappeared",
-			"date": "2021-11-30",
-			"image": "clam.jpg",
-			"url": "https://www.latimes.com/projects/pismo-clams/"
-		},
-		{
-			"headline": "Heat waves are far deadlier than we think. How California neglects this climate threat",
-			"date": "2021-10-07",
-			"image": "extreme-heat.jpg",
-			"url": "https://www.latimes.com/projects/california-extreme-heat-deaths-show-climate-change-risks/"
-		},
-		{
-			"headline": "Can reviving beach dunes help California with sea level rise?",
-			"date": "2021-08-02",
-			"image": "dunes.jpg",
-			"url": "https://www.latimes.com/projects/can-reviving-beach-dunes-help-california-with-sea-level-rise/"
-		},
-		{
-			"headline": "Here’s how experts know the COVID-19 vaccines are safe",
-			"date": "2021-04-06",
-			"image": "vaccines.jpg",
-			"url": "https://www.latimes.com/projects/covid-19-vaccine-safety-side-effects-risks-reactions/"
-		},
-		{
-			"headline": "How the coronavirus flooded California and swamped L.A.",
-			"date": "2021-01-31",
-			"image": "covid-yr-one.jpg",
-			"url": "https://www.latimes.com/projects/connecting-california-covid-cases-la-surge/"
-		},
-		{
-			"headline": "How the waters off Catalina became a DDT dumping ground",
-			"date": "2020-10-25",
-			"image": "ddt.jpg",
-			"url": "https://www.latimes.com/projects/la-coast-ddt-dumping-ground/"
-		},
-		{
-			"headline": "Why smart runners will be thinking about elevation at the L.A. Marathon",
-			"date": "2020-03-06",
-			"image": "marathon.jpg",
-			"url": "https://www.latimes.com/projects/los-angeles-marathon-2020-elevation-analysis/"
-		},
-		{
-			"headline": "There are more women than ever in ‘Star Wars.’ Men still do most of the talking",
-			"date": "2019-12-19",
-			"image": "star-wars.png",
-			"url": "https://www.latimes.com/projects/star-wars-movies-female-character-analysis/"
-		}
-		]
-
-	const clipsbox = document.getElementById('clipsbox');
-		
-	data.forEach((item) =>{
-
-		let clip = clipsbox.appendChild(document.createElement('div'));
-   		clip.classList.add('clip');		
-				
-		const a1 = clip.appendChild(document.createElement('a'));
-		a1.href = `${item.url}`;
-
-		const a2 = clip.appendChild(document.createElement('a'));
-		a2.href = `${item.url}`;
-
-		const figure = a1.appendChild(document.createElement('figure'));
-		const image = figure.appendChild(document.createElement('img'));
-		image.src = `thumbs/${item.image}`;
-
-
-		const headline = a2.appendChild(document.createElement('h2'));
-		headline.innerHTML = `${item.headline}`;
-
-
-	});
-	
-</script>
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-50923676-2', 'seangreene.github.io');
-  ga('send', 'pageview');
-
-</script>
-
-</body>
-</html>
+<footer class="site-footer">
+  <p>Built with <a href="https://github.com/datadesk/baker">Baker</a>.</p>
+</footer>
+{{ meta.categories | jsonScript('categoriesData') }}
+{% endblock content %}
