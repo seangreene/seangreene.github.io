@@ -12,11 +12,13 @@ social_image: assets/images/santa-monicas.jpg
 # Contact. email shows as a mailto link. resume: path to a PDF in assets/files/
 # (e.g. assets/files/Sean_Greene_resume.pdf); leave blank to hide the link.
 email: seangreene89@gmail.com
-resume: 
+resume: assets/files/Sean_Greene_resume_2026.pdf
 
+# header: no keeps a link out of the top of the page (it still shows under About me)
 [links]
 label: L.A. Times
 url: https://www.latimes.com/people/sean-greene
+header: no
 
 label: LinkedIn
 url: https://www.linkedin.com/in/sean-greene-b4078724/
@@ -53,8 +55,8 @@ label: Curiosity
 intro: Stories I pitched, reported and built.
 
 slug: teamwork
-label: Teamwork
-intro: Investigations and series in which I did the data analysis, maps or graphics.
+label: Deep dives
+intro: Investigations and series for which I did the data analysis, maps or graphics.
 
 slug: deadlines
 label: Deadlines

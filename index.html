@@ -29,13 +29,13 @@
 {% macro card(clip) %}
   {% set clipCats = (clip.categories | replace(' ', '')).split(',') if clip.categories else [] %}
   <li class="clip" data-categories="{{ clipCats | join(' ') }}">
-    <a href="{{ clip.url }}">
-      {{ thumb(clip) }}
-      <span class="clip-text">
-        <span class="clip-headline">{{ clip.headline }}</span>
-        {{ clipMeta(clip, clipCats) }}
-      </span>
-    </a>
+    {# Only the thumbnail and headline are links. The thumbnail link is skipped by
+       keyboards and screen readers, since the headline goes to the same place. #}
+    <a class="thumb-link" href="{{ clip.url }}" tabindex="-1" aria-hidden="true">{{ thumb(clip) }}</a>
+    <div class="clip-text">
+      <a class="clip-headline" href="{{ clip.url }}">{{ clip.headline }}</a>
+      {{ clipMeta(clip, clipCats) }}
+    </div>
   </li>
 {% endmacro %}
 
@@ -50,7 +50,7 @@
       {% if meta.email %}<li><a href="mailto:{{ meta.email }}">Email</a></li>{% endif %}
       {% if meta.resume %}<li><a href="{% static meta.resume %}">Resume</a></li>{% endif %}
       {% for link in meta.links %}
-      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% if link.header != 'no' %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endif %}
       {% endfor %}
     </ul>
   </div>
@@ -64,15 +64,14 @@
       {% if clip.featured == 'true' %}
       {% set clipCats = (clip.categories | replace(' ', '')).split(',') if clip.categories else [] %}
       <li class="feature">
-        <a href="{{ clip.url }}">
-          {{ thumb(clip) }}
-          <span class="clip-text">
-            <span class="clip-section">{{ clip.section }}</span>
-            <span class="clip-headline">{{ clip.headline }}</span>
-            {% if clip.summary %}<span class="clip-summary">{{ clip.summary }}</span>{% endif %}
-            {{ clipMeta(clip, clipCats) }}
-          </span>
-        </a>
+        <a class="thumb-link" href="{{ clip.url }}" tabindex="-1" aria-hidden="true">{{ thumb(clip) }}</a>
+        <div class="clip-text">
+          {# The section's label from [sections], so renaming a section updates these too #}
+          {% for sec in meta.sections %}{% if sec.slug == clip.section %}<span class="clip-section">{{ sec.label }}</span>{% endif %}{% endfor %}
+          <a class="clip-headline" href="{{ clip.url }}">{{ clip.headline }}</a>
+          {% if clip.summary %}<span class="clip-summary">{{ clip.summary }}</span>{% endif %}
+          {{ clipMeta(clip, clipCats) }}
+        </div>
       </li>
       {% endif %}
       {% endfor %}

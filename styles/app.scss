@@ -75,13 +75,23 @@ h2 {
   background-blend-mode: overlay;
   background-repeat: no-repeat;
 
+  // On narrow screens the map is shorter than the header at full width,
+  // so let it cover the header instead (no dark band above it)
+  @media (max-width: 900px) {
+    background-size: cover;
+    background-position: center 70%;
+  }
+
   .name-tag {
     // display: flex;
     // flex-direction: column;
     // align-items: flex-start;
     justify-content: center;
     color: #fff;
-    min-width: var(--wide);
+    // Line up with the content column below, but shrink on smaller screens
+    // (a min-width here pushed the whole page sideways on phones)
+    width: 100%;
+    max-width: var(--wide);
     margin: auto;
 
     .links {
@@ -160,8 +170,20 @@ section {
   li + li::before {
     content: '·';
     content: '·' / ''; // a separator, so screen readers skip it
+    font-size: 1rem;
     margin: 0 0.6rem;
     color: var(--muted);
+  }
+
+  // On phones, break the links into pairs so none ends up alone on a line,
+  // and drop the dot at the start of each new line
+  @media (max-width: 480px) {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+
+    li:nth-child(odd)::before {
+      content: none;
+    }
   }
 }
 
@@ -199,25 +221,40 @@ section {
   display: none;
 }
 
-.feature a,
-.clip a {
+.feature,
+.clip {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-
-  &:hover .clip-headline,
-  &:focus-visible .clip-headline {
-    text-decoration: underline;
-  }
 
   img {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     border-radius: 2px;
+  }
+}
+
+// Only the thumbnail and headline are links; the rest of the card is plain text
+.thumb-link {
+  display: block;
+}
+
+a.clip-headline {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+// Hovering the thumbnail underlines the headline too
+.feature:has(.thumb-link:hover),
+.clip:has(.thumb-link:hover) {
+  a.clip-headline {
+    text-decoration: underline;
   }
 }
 
