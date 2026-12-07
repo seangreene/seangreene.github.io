@@ -1,3 +1,5 @@
+document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
 // Category filter for the Work list. The page works without this:
 // with no JavaScript, every story shows and the filter bar stays hidden.
 
