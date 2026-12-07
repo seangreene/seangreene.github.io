@@ -100,6 +100,11 @@ h2 {
       a {
         color: #fff;
       }
+
+      // The gray dots used in the bio disappear against the map
+      li:not(:last-child)::after {
+        color: rgba(255, 255, 255, 0.7);
+      }
     }
 
     .tagline {
@@ -164,26 +169,24 @@ section {
 
 // Links separated by middle dots: Email · L.A. Times · LinkedIn · GitHub
 .links.dotted {
-  gap: 0.25rem 0;
+  // Inline text instead of flexbox, so the browser can balance the lines:
+  // if the links wrap, they split evenly (3 + 2) instead of leaving one alone
+  display: block;
+  text-wrap: balance;
   margin-top: 0.5rem;
 
-  li + li::before {
-    content: '·';
-    content: '·' / ''; // a separator, so screen readers skip it
-    font-size: 1rem;
-    margin: 0 0.6rem;
-    color: var(--muted);
+  li {
+    display: inline;
+    white-space: nowrap;
   }
 
-  // On phones, break the links into pairs so none ends up alone on a line,
-  // and drop the dot at the start of each new line
-  @media (max-width: 480px) {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-
-    li:nth-child(odd)::before {
-      content: none;
-    }
+  // The dot trails each link but the last, so if the list wraps on a small
+  // screen the dot ends a line instead of starting one
+  li:not(:last-child)::after {
+    content: '·';
+    content: '·' / ''; // a separator, so screen readers skip it
+    margin: 0 0.6rem;
+    color: var(--muted);
   }
 }
 
