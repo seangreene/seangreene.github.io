@@ -281,9 +281,11 @@ a.clip-headline {
 
 .feature .clip-section {
   font-size: 0.8rem;
-  text-transform: capitalize;
   font-family: var(--sans);
   color: var(--muted);
+  &:first-letter {
+    text-transform: uppercase;
+  }
 }
 
 .clip-summary {
