@@ -1,0 +1,36 @@
+.outline,
+.page-break {
+  max-width: 300px;
+  // border: 1px solid $wfl;
+  margin: 2.5rem auto;
+  svg {
+    max-width: 100%;
+  }
+}
+svg path.body {
+  transform: translateY(0);
+  animation: pushups;
+  animation-duration: 3.5s;
+  animation-iteration-count: infinite;
+}
+@keyframes pushups {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(3%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(3%);
+  }
+}
+
+// No push-ups for people who have asked their system for less motion
+@media (prefers-reduced-motion: reduce) {
+  svg path.body {
+    animation: none;
+  }
+}

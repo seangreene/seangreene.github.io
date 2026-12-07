@@ -1,0 +1,9 @@
+node_modules/
+_dist/
+.env
+.DS_Store
+*.log
+
+# full-size originals of the thumbnails (not deployed)
+_workspace/thumb-originals/
+__pycache__/

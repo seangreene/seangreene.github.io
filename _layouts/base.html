@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ meta.seo_title }}{% endblock title %}</title>
+  <meta name="description" content="{{ meta.seo_description }}">
+  <link rel="canonical" href="{{ page.absoluteUrl }}">
+
+  <meta property="og:title" content="{{ meta.seo_title }}">
+  <meta property="og:description" content="{{ meta.seo_description }}">
+  <meta property="og:url" content="{{ page.absoluteUrl }}">
+  <meta property="og:image" content="{% staticabsolute meta.social_image %}">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="{{ meta.site_name }}">
+  <meta property="og:locale" content="{{ meta.locale }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ meta.name }}",
+    "url": "{{ DOMAIN }}",
+    "jobTitle": "Assistant data and graphics editor",
+    "worksFor": { "@type": "Organization", "name": "Los Angeles Times" },
+    "sameAs": [{% for link in meta.links %}"{{ link.url }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'styles/app.scss' %}">
+  {# Extra stylesheets for one page, e.g. 404.html adds styles/lizard.scss #}
+  {% block styles %}{% endblock styles %}
+  {% script 'app' %}
+</head>
+<body>
+  {% block content %}{% endblock content %}
+</body>
+</html>

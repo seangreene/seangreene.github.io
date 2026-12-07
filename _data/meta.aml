@@ -1,0 +1,244 @@
+site_name: Sean Greene
+locale: en_US
+
+name: Sean Greene
+tagline: Data and graphics journalist
+
+seo_title: Sean Greene, data and graphics journalist
+seo_description: Sean Greene is an assistant data and graphics editor at the Los Angeles Times.
+
+social_image: assets/images/santa-monicas.jpg
+
+# Contact. email shows as a mailto link. resume: path to a PDF in assets/files/
+# (e.g. assets/files/Sean_Greene_resume.pdf); leave blank to hide the link.
+email: seangreene89@gmail.com
+resume: 
+
+[links]
+label: L.A. Times
+url: https://www.latimes.com/people/sean-greene
+
+label: LinkedIn
+url: https://www.linkedin.com/in/sean-greene-b4078724/
+
+label: GitHub
+url: https://github.com/seangreene
+[]
+
+# BIO
+[bio]
+* Hi, I’m Sean, a journalist specializing in data visualization and analysis. I’m an assistant data and graphics editor at the <a href="https://www.latimes.com/people/sean-greene">Los Angeles Times</a>, where I primarily work on stories about science, the environment and biodiversity.
+
+* My data reporting, graphics and design work has been recognized by the Philip Meyer Journalism Award, the Gerald Loeb Awards, IRE, the Society for News Design, the Society of Environmental Journalists, the L.A. Press Club and others. I was part of the Times staff named a 2024 Pulitzer Prize finalist in breaking news.
+
+* I went to school at the <a href="https://journalism.berkeley.edu/alumni/sean_greene/">UC Berkeley Graduate School of Journalism</a> and UCLA, and I’ve taught journalism classes and advised the student newspaper at Moorpark College, where I started out as a student. I have spoken to journalism and science students at UCLA, UC Berkeley, USC and CSU Northridge. In 2020, I helped judge the <a href="https://www.nikonsmallworld.com/galleries/2020-photomicrography-competition">Nikon Small World Photomicrography Competition</a>.
+* In my spare time, you can find me searching for reptiles and bugs on local trails and supporting Liverpool Football Club.
+[]
+
+# PORTFOLIO
+# Categories: slug on the left (used in each story's categories line),
+# label on the right (shown on the site). This order is the order of the filter buttons.
+{categories}
+words: Words
+data: Data analysis
+graphics: Graphics
+dev: Design/dev
+{}
+
+# Sections of the work grid, in display order. Each story's section: line uses a slug from here.
+# intro is the line under the section's heading. Featured stories show only at the top.
+[sections]
+slug: curiosity
+label: Curiosity
+intro: Stories I pitched, reported and built.
+
+slug: teamwork
+label: Teamwork
+intro: Investigations and series in which I did the data analysis, maps or graphics.
+
+slug: deadlines
+label: Deadlines
+intro: Breaking news, quick turns and stories I edited.
+
+slug: experiments
+label: Experiments
+intro: New formats and techniques I tried out.
+[]
+
+# Stories. The site sorts them newest first by date, so order here doesn't matter.
+# image: a file in assets/images/thumbs/ (leave blank for a placeholder)
+# categories: slugs from the list above, separated by commas, e.g. data, graphics
+# date_label: optional text shown instead of the date, e.g. Updated since 2022
+# section: a slug from [sections] above (stories without one go in a final Other group)
+# featured: true puts a story in Selected work at the top, with its summary line
+# summary: one or two sentences on your part (shown only for featured stories)
+[clips]
+headline: Cross or die trying. These maps reveal the impossible decisions made by California’s young mountain lions
+date: 2026-11-29
+url: https://www.latimes.com/environment/story/2026-11-29/these-maps-show-how-california-mountain-lions-navigate-states-deadly-freeways
+image: p-23-map.jpg
+categories: words, graphics
+section: curiosity
+featured: true
+summary: I reported and built this map-driven narrative, revealing the perilous journeys of three young mountain lions as they navigate California’s urban development and busy freeways.
+
+headline: San Andreas fault at highest earthquake strain in 1,000 years, study finds
+date: 2026-07-17
+url: https://www.latimes.com/california/story/2026-07-17/san-andreas-fault-at-highest-earthquake-strain-in-1-000-years-study-finds
+image: san-andreas-fault-map.jpg
+categories: graphics
+section: deadlines
+
+headline: Here’s how your neighborhood voted for Los Angeles mayor
+date: 2026-06-04
+url: https://www.latimes.com/politics/story/2026-06-04/primary-election-2026-map-mayor-neighborhood-results-precincts
+image: primary-mayor-precinct-map.jpg
+categories: words, graphics
+section: deadlines
+featured: true
+summary: I rebuilt our election precinct map template so it is faster and easier to update and can be re-used for other races with little extra work.
+
+headline: As west Altadena burned, L.A. County fire trucks stayed elsewhere
+date: 2025-07-23
+url: https://www.latimes.com/california/story/2025-07-23/as-west-altadena-burned-county-fire-trucks-stayed-elsewhere
+image: fire-trucks-map.jpg
+categories: data, graphics
+section: teamwork
+featured: true
+summary: I analyzed millions of GPS records from L.A. County Fire Department vehicles and found that almost none reached west Altadena during the Eaton fire, where most of the deaths and damage occurred.
+
+headline: Our friendly neighborhood fence lizard: Why Californians love this reptile
+date: 2025-04-25
+url: https://www.latimes.com/environment/story/2025-04-25/western-fence-lizard-most-observed-species-inaturalist-california
+image: inat-viz.jpg
+categories: words, data, graphics
+section: curiosity
+
+headline: Mapping the damage from the Eaton and Palisades fires
+date: 2025-01-16
+url: https://www.latimes.com/california/story/2025-01-16/mapping-los-angeles-damage-from-the-eaton-and-palisades-fires-altadena-pasadena
+image: mapping-los-angeles-damage-from-the-eaton-and-palisades-fire.jpg
+categories: words, data, graphics
+section: deadlines
+
+headline: Search your stash: 538 cannabis pesticide tests show what’s in your weed
+date: 2024-12-19
+url: https://www.latimes.com/california/story/2024-12-19/we-tested-cannabis-products-for-pesticides-how-dirty-is-your-weed
+image: dirty-weed-table.png
+categories: graphics, dev
+section: teamwork
+
+headline: How the last 20 years of Sierra snowpack stack up, in one graphic
+date: 2024-04-02
+url: https://www.latimes.com/projects/california-sierra-snowpack-2024-records-drought-history
+image: california-sierra-snowpack-2024-records-drought-history.jpg
+categories: words, graphics
+section: experiments
+
+headline: Researchers map the ancient tribal villages of Los Angeles
+date: 2023-10-09
+url: https://www.latimes.com/environment/story/2023-10-09/researchers-map-ancient-tribal-villages-of-los-angeles
+image: researchers-map-ancient-tribal-villages-of-los-angeles.png
+categories: graphics
+section: teamwork
+
+headline: Maps and satellite images show how the Maui fire destroyed Lahaina
+date: 2023-08-10
+url: https://www.latimes.com/projects/maps-maui-fire-destroyed-lahaina-satellite/
+image: maui-map.png
+categories: graphics
+section: deadlines
+
+headline: Where will all that snow go? Here’s what California’s “Big Melt” looks like
+date: 2023-06-08
+url: https://www.latimes.com/projects/california-snowpack-melting-water-supply-flood/
+image: big-melt.jpg
+categories: words, graphics
+section: teamwork
+
+headline: How a Lunar New Year celebration became a fight for survival
+date: 2023-01-31
+url: https://www.latimes.com/projects/monterey-park-mass-shooting-unfolded-lunar-new-year/
+image: star-ballroom-map.jpg
+categories: graphics
+section: deadlines
+headline: Tracking California’s water supplies
+date: 2022-01-01
+date_label: Updated regularly since 2022
+url: https://www.latimes.com/projects/california-drought-status-maps-water-usage/
+image: drought-tracker.jpg
+categories: graphics, dev
+section: experiments
+featured: true
+summary: I built a daily water supply tracker during the 2022 drought. The page continues to update automatically with minimal maintenance and provides the newsroom with a source of ready-made reservoir charts, drought maps and snowpack comparisons.
+
+headline: Colorado River in Crisis: A Times series on the Southwest’s shrinking water lifeline
+date: 2023-01-26
+url: https://www.latimes.com/environment/story/colorado-river-in-crisis
+image: colorado-river-alluvial-diagram.jpg
+categories: graphics
+section: teamwork
+
+headline: Pismo Beach was once the Clam Capital of the World. Then the clams disappeared
+date: 2021-11-30
+url: https://www.latimes.com/projects/pismo-clams/
+image: clam.jpg
+categories: words, graphics
+section: curiosity
+
+headline: Heat waves are far deadlier than we think. How California neglects this climate threat
+date: 2021-10-07
+url: https://www.latimes.com/projects/california-extreme-heat-deaths-show-climate-change-risks/
+image: extreme-heat-excess-deaths.png
+categories: data, graphics
+section: teamwork
+
+headline: Can reviving beach dunes help California with sea level rise?
+date: 2021-08-02
+url: https://www.latimes.com/projects/can-reviving-beach-dunes-help-california-with-sea-level-rise/
+image: dunes.jpg
+categories: dev
+section: teamwork
+
+headline: Here’s how experts know the COVID-19 vaccines are safe
+date: 2021-04-06
+url: https://www.latimes.com/projects/covid-19-vaccine-safety-side-effects-risks-reactions/
+image: vaccines.jpg
+categories: words, data, graphics
+section: deadlines
+
+headline: How the waters off Catalina became a DDT dumping ground
+date: 2020-10-25
+url: https://www.latimes.com/projects/la-coast-ddt-dumping-ground/
+image: ddt-map.jpg
+categories: graphics, dev
+section: teamwork
+
+headline: Why smart runners will be thinking about elevation at the L.A. Marathon
+date: 2020-03-06
+url: https://www.latimes.com/projects/los-angeles-marathon-2020-elevation-analysis/
+image: marathon.jpg
+categories: words, graphics
+section: curiosity
+
+headline: There are more women than ever in ‘Star Wars.’ Men still do most of the talking
+date: 2019-12-19
+url: https://www.latimes.com/projects/star-wars-movies-female-character-analysis/
+image: star-wars.png
+categories: data, graphics
+section: experiments
+
+headline: If life seems warped lately, it’s not you. It’s our Milky Way galaxy
+date: 2019-08-09
+url: https://www.latimes.com/projects/milky-way-galaxy-warped-like-an-s/
+image: milky-way-map.jpg
+categories: words, dev
+section: experiments
+
+headline: Mapping the Tongva villages of L.A.’s past
+date: 2019-05-09
+url: https://www.latimes.com/projects/la-me-tongva-map/
+image: tongva-map.jpg
+categories: graphics, dev
+section: experiments
+[]
